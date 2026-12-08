@@ -252,12 +252,12 @@ describe("parseArgs", () => {
       expect(() => parseArgs([input])).toThrow(`Missing prompt for branch "${input}"`);
     });
 
-    test.each([
-      "claude-worktree ABC '<prompt>'",
-      "claude-worktree ABC -plan <file-path>",
-    ])('error message includes "%s"', (substring) => {
-      expect(() => parseArgs(["ABC"])).toThrow(substring);
-    });
+    test.each(["claude-worktree ABC '<prompt>'", "claude-worktree ABC -plan <file-path>"])(
+      'error message includes "%s"',
+      (substring) => {
+        expect(() => parseArgs(["ABC"])).toThrow(substring);
+      },
+    );
 
     test("non-subcommand word falls through to create", () => {
       // parseSubCommand returns null for unknown words, falling through to create
@@ -307,15 +307,13 @@ describe("parseArgs", () => {
       expect(() => parseArgs(["feature/test"])).not.toThrow("Did you mean");
     });
 
-    test.each([
-      "test",
-      "cleanup",
-      "resumed",
-      "lists",
-    ])('plausible branch name "%s" gets no command suggestion', (input) => {
-      expect(() => parseArgs([input])).toThrow(`Missing prompt for branch "${input}"`);
-      expect(() => parseArgs([input])).not.toThrow("Did you mean");
-    });
+    test.each(["test", "cleanup", "resumed", "lists"])(
+      'plausible branch name "%s" gets no command suggestion',
+      (input) => {
+        expect(() => parseArgs([input])).toThrow(`Missing prompt for branch "${input}"`);
+        expect(() => parseArgs([input])).not.toThrow("Did you mean");
+      },
+    );
   });
 });
 
