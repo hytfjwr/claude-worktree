@@ -33,7 +33,4 @@ export type FrameLayout = {
 };
 
 export type ClickTarget =
-  | { kind: "row"; visibleIndex: number }
-  | { kind: "scroll_up" }
-  | { kind: "scroll_down" }
-  | { kind: "none" };
+  { kind: "row"; visibleIndex: number } | { kind: "scroll_up" } | { kind: "scroll_down" } | { kind: "none" };
